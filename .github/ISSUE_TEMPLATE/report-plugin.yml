@@ -1,0 +1,18 @@
+name: Report plugin problem
+description: Report incorrect metadata, bad updates or suspicious behavior (no private secrets).
+title: "[Plugin Report] "
+labels: ["plugin-report"]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin ID and version
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Problem and reproducible steps
+      description: Do not include passwords, access tokens, private files or sensitive logs. For exploitable security flaws, follow the private security guidance.
+    validations:
+      required: true
