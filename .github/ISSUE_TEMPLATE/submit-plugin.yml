@@ -1,0 +1,84 @@
+name: Submit an existing plugin
+description: Propose a publicly hosted Postmaster plugin without receiving repository write access.
+title: "[Plugin Submission] "
+labels: ["plugin-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a **proposal**, not an installation. Never include API tokens, passwords or private data. A listing is only possible after review.
+  - type: input
+    id: plugin_id
+    attributes:
+      label: Plugin identifier
+      description: Example com.example.publisher
+      placeholder: com.example.publisher
+    validations:
+      required: true
+  - type: input
+    id: plugin_name
+    attributes:
+      label: Display name and short description
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: Author-controlled source repository URL
+      placeholder: https://github.com/owner/plugin
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Exact release tag and ZIP asset URL
+      description: Use an immutable published version, not a moving main branch archive
+    validations:
+      required: true
+  - type: input
+    id: manifest
+    attributes:
+      label: Public plugin.yaml URL
+    validations:
+      required: true
+  - type: input
+    id: hash
+    attributes:
+      label: ZIP SHA-256 digest
+    validations:
+      required: true
+  - type: input
+    id: compatibility
+    attributes:
+      label: Plugin API version and supported Postmaster versions
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License and documentation URL
+    validations:
+      required: true
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: MCP tools, WebGUI tabs and internal Postmaster permissions
+      description: Include exact read/write/delete scopes, data visibility, network domains and required approvals
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Test evidence and third-party dependencies
+      description: State limitations and what still needs acceptance testing
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Publisher confirmations
+      options:
+        - label: I am the publisher or have permission to submit this plugin.
+          required: true
+        - label: I understand that listing requires review and does not guarantee installation or execution.
+          required: true
