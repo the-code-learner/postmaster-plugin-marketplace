@@ -1,7 +1,6 @@
 name: Report plugin problem
 description: Report incorrect metadata, bad updates or suspicious behavior (no private secrets).
 title: "[Plugin Report] "
-labels: ["plugin-report"]
 body:
   - type: input
     id: plugin
