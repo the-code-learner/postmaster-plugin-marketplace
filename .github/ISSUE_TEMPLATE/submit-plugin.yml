@@ -1,7 +1,6 @@
 name: Submit an existing plugin
 description: Propose a publicly hosted Postmaster plugin without receiving repository write access.
 title: "[Plugin Submission] "
-labels: ["plugin-submission"]
 body:
   - type: markdown
     attributes:
