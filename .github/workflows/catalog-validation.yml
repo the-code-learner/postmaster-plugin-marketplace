@@ -1,0 +1,33 @@
+name: Validate marketplace catalog (metadata only)
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate index and static schema
+        run: |
+          python - <<'PY'
+          import json, pathlib, re
+          root=pathlib.Path("catalog")
+          index=json.loads((root/"index.json").read_text())
+          schema=json.loads((root/"schema/catalog-v1.schema.json").read_text())
+          assert index["schema_version"] == 1
+          assert schema["type"] == "object"
+          assert isinstance(index["plugins"], list)
+          ids=set()
+          for entry in index["plugins"]:
+              for key in ("id","publisher","trust","manifest_url","release_zip_url","sha256","version"):
+                  assert key in entry
+              assert entry["id"] not in ids
+              ids.add(entry["id"])
+              assert entry["trust"] in ("official","community_reviewed")
+              assert re.fullmatch(r"[a-f0-9]{64}",entry["sha256"])
+              assert entry["manifest_url"].startswith("https://")
+              assert entry["release_zip_url"].startswith("https://")
+          print("catalog metadata OK; no plugins executed:",len(ids))
+          PY
