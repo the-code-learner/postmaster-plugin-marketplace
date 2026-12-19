@@ -4,6 +4,11 @@ The **official curated catalog** of independently versioned extensions for [Post
 
 **Status: foundation / pre-release.** There is no deployable Postmaster 10 plugin runtime yet. Catalog entries are metadata, **not automatically executable packages**.
 
+### Where to start
+
+Review the trust levels before evaluating an entry. A catalog record describes a candidate extension and grants no runtime permissions.
+[Selected changes](./docs/project-tour/changes.md)
+
 ## How to submit an existing plugin
 1. Publish your own GitHub source repository, readable documentation, a license, a versioned ZIP release and a `plugin.yaml` declaring its requirements and permissions.
 2. Open **Issues → Submit an existing plugin** using the issue form. No marketplace write access, fork or PR is required.
